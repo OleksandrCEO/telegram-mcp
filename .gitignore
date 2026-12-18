@@ -13,6 +13,9 @@
 *.session
 *.session-journal
 
+# Local run data: users DB, OAuth tokens, Telegram sessions
+data/
+
 # Python
 __pycache__/
 *.py[cod]

@@ -1,7 +1,7 @@
 [project]
 name = "telegram-mcp"
 version = "0.1.0"
-description = "Telegram MCP server (Telethon + FastMCP) for Claude Duet and other remote MCP clients"
+description = "Self-hosted Telegram MCP server (Telethon + FastMCP) for Claude and other remote MCP clients"
 requires-python = ">=3.13,<4.0"
 dependencies = ["telethon (>=1.45.0,<2.0.0)", "fastmcp (>=2.12.0)", "pydantic-settings (>=2.15.0,<3.0.0)", "qrcode (>=8.2,<9.0)"]
 

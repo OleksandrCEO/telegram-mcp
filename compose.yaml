@@ -1,0 +1,29 @@
+# Telegram MCP + Caddy (automatic HTTPS). Settings come from the env file next to this one (copy of .env.example).
+services:
+  telegram-mcp:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?set DOMAIN in the env file}
+    volumes:
+      - telegram-data:/data  # users DB, OAuth tokens, Telegram sessions
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - telegram-mcp
+
+volumes:
+  telegram-data:
+  caddy-data:

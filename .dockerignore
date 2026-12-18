@@ -1,0 +1,13 @@
+.git
+.venv
+.idea
+.env
+.env.*
+data
+tests
+*.session
+*.session-journal
+__pycache__
+.mypy_cache
+.pytest_cache
+.ruff_cache
