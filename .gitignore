@@ -1,0 +1,27 @@
+# Editor / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.swp
+
+# Env / secrets (.keys/ holds the Telethon session = full account access)
+.env
+.env.*
+!.env.example
+.keys/
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Claude
+.claude/settings.local.json
